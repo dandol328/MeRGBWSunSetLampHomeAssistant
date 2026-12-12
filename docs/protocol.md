@@ -8,7 +8,9 @@ Frame: `55 | cmd | ff | len | payload | checksum`, checksum = `(0xFF - sum(all p
 |---|---|---|
 | Off | `55 01 ff 06 00 a4` | Confirmed off |
 | On | `55 01 ff 06 01 a3` | Confirmed on |
-| Brightness | `55 05 ff 07 VV VV cs` (0–1000, big-endian) | Changes brightness; effect small when colour layer already dim — needs cleaner test |
+| Opcode `05` ("brightness" per third-party source) | `55 05 ff 07 VV VV cs` | **Does not behave as master brightness on our lamp.** From full: 100→off, 500→very dim, 1000→very dim (slightly brighter). Never returned to full; RGB frames do not restore it (only the lamp's physical brightness buttons did). Semantics unknown — avoid using it. |
+
+**Brightness strategy:** scale the RGB channel values (e.g. 50% white = `ff`→`80` per channel). Verified that RGB frames render at the lamp's current physical brightness level.
 | **Colour** | `55 03 ff 09 RR GG BB 00 cs` | **Confirmed RGB**: `ff000000`→red, `00ff0000`→green, `0000ff00`→blue/purple, `ff800000`→orange, `ffffff00`→white (all LEDs, slightly diffused) |
 
 ## Corrections to hypotheses
