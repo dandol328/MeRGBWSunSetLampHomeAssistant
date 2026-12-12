@@ -9,10 +9,9 @@ from our own hardware testing; see [docs/protocol.md](docs/protocol.md).
 ## Features
 - On / off
 - RGB colour
-- Brightness (implemented by scaling RGB; the lamp's own brightness opcode does not behave
-  as a master dimmer)
-- Bluetooth auto-discovery by local name `Sunset lights`
-- State is assumed (the lamp does not report state)
+- Brightness (the lamp's own 0-100 % master brightness)
+- Power state and brightness are read back from the lamp after each command and every 5
+  minutes; colour is never reported, so it is the last colour sent
 
 Not supported yet: scenes/effects, music mode, speed.
 

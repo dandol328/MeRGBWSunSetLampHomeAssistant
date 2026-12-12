@@ -58,11 +58,15 @@ class SunsetLampLight(LightEntity):
     async def async_turn_on(self, **kwargs: Any) -> None:
         rgb = kwargs.get(ATTR_RGB_COLOR, self._attr_rgb_color)
         brightness = kwargs.get(ATTR_BRIGHTNESS, self._attr_brightness)
-        frames = [protocol.power(True), protocol.scaled_rgb(*rgb, brightness)]
+        frames = [
+            protocol.power(True),
+            protocol.rgb(*rgb),
+            protocol.brightness(protocol.ha_to_percent(brightness)),
+        ]
         status = await self._send(frames)
         self._attr_is_on = status[0] if status else True
         self._attr_rgb_color = rgb
-        self._attr_brightness = brightness
+        self._attr_brightness = protocol.percent_to_ha(status[1]) if status else brightness
         self.async_write_ha_state()
 
     async def async_turn_off(self, **kwargs: Any) -> None:
@@ -78,6 +82,7 @@ class SunsetLampLight(LightEntity):
             return
         if status:
             self._attr_is_on = status[0]
+            self._attr_brightness = protocol.percent_to_ha(status[1])
 
     async def _send(self, frames: list[bytes]) -> tuple[bool, int] | None:
         """Send frames, then query status. Returns (is_on, lamp_brightness_pct) or None."""
