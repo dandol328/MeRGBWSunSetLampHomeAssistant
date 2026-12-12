@@ -29,6 +29,12 @@ def test_range_checks():
         protocol.brightness(1001)
 
 
+def test_status_reply_parsing_matches_observed_replies():
+    assert protocol.parse_status(bytes.fromhex("5600ff0f0164000000000000000045")) == (True, 100)
+    assert protocol.parse_status(bytes.fromhex("5600ff0f0064000000000000000044")) == (False, 100)
+    assert protocol.parse_status(bytes.fromhex("5601ff060029")) is None
+
+
 def test_scaled_rgb_matches_verified_dimming():
     assert protocol.scaled_rgb(255, 255, 255, 128).hex() == "5503ff09808080001f"
     assert protocol.scaled_rgb(255, 255, 255, 255) == protocol.rgb(255, 255, 255)

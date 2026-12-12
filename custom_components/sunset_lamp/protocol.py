@@ -34,6 +34,18 @@ def brightness(value: int) -> bytes:
     return _frame(bytes([0x55, 0x05, 0xFF, 0x07, value >> 8, value & 0xFF]))
 
 
+def status_request() -> bytes:
+    """Status query; the frame that was tested on hardware (the lamp ignores checksums)."""
+    return bytes.fromhex("5500ff05a5")
+
+
+def parse_status(data: bytes) -> tuple[bool, int] | None:
+    """Parse a status reply into (is_on, brightness_percent), or None if not a status reply."""
+    if len(data) < 6 or data[:4] != bytes([0x56, 0x00, 0xFF, 0x0F]):
+        return None
+    return data[4] == 1, data[5]
+
+
 def scaled_rgb(red: int, green: int, blue: int, brightness_255: int) -> bytes:
     """RGB frame with channels scaled by brightness (0-255); the verified way to dim."""
     if not 0 <= brightness_255 <= 255:

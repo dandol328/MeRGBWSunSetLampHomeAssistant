@@ -20,8 +20,11 @@ Frame: `55 | cmd | ff | len | payload | checksum`, checksum = `(0xFF - sum(all p
 ## Notifications (`fff4`)
 Every write gets a 6-byte reply `56 <cmd> ff 06 00 XX`. `XX` varies (e.g. `23`, `25`, `27`, `29`, `a7`, `a9`) and is not yet decoded; it is not a simple checksum of the preceding bytes.
 
+## Status query (verified)
+Frame `55 00 ff 05 a5` (taken from a public third-party README, then verified on our lamp) gets reply `56 00 ff 0f <power> <brightness%> 00 … xx`. Observed: off → `5600ff0f0064000000000000000044`, on → `5600ff0f0164000000000000000045`. Byte 4 = power (00/01), byte 5 = the lamp's own brightness percent (0x64). Colour is not reported. The advertisement and the ack `XX` byte do not reflect power state (checked on vs off). The integration uses this to read power after each command and on a 5-minute poll.
+
 ## Open questions
-- Brightness semantics (separate from RGB scaling?).
+- Brightness opcode 05: a third-party README gives a one-byte percent payload (`55 05 ff 06 <0-100> cs`); my earlier failed tests sent two-byte values. Needs retesting.
 - Meaning of 4th colour byte and the reply `XX` byte.
 - Whether checksums are validated.
 - Scenes/projection/speed commands.
