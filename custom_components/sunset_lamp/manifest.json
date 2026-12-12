@@ -1,0 +1,16 @@
+{
+  "domain": "sunset_lamp",
+  "name": "Sunset Lamp (MeRGBW BLE)",
+  "bluetooth": [
+    {"local_name": "Sunset lights", "connectable": true}
+  ],
+  "codeowners": ["@dandol328"],
+  "config_flow": true,
+  "dependencies": ["bluetooth_adapters"],
+  "documentation": "https://github.com/dandol328/MeRGBWSunSetLampHomeAssistant",
+  "integration_type": "device",
+  "iot_class": "assumed_state",
+  "issue_tracker": "https://github.com/dandol328/MeRGBWSunSetLampHomeAssistant/issues",
+  "requirements": ["bleak-retry-connector>=3.5.0"],
+  "version": "0.1.0"
+}

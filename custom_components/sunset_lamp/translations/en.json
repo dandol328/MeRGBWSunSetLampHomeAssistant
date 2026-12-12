@@ -1,0 +1,19 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Sunset Lamp",
+        "description": "Choose the lamp to add. Close the MeRGBW app first.",
+        "data": { "address": "Lamp" }
+      },
+      "confirm": {
+        "description": "Set up {name}?"
+      }
+    },
+    "abort": {
+      "no_devices_found": "No Sunset lamps found nearby. Make sure it is powered and the MeRGBW app is closed.",
+      "already_configured": "This lamp is already configured."
+    }
+  }
+}

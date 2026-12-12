@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Raw captures and device-specific data stay out of public commits
+captures/
+*.pcap
+*.pcapng
+*.btsnoop
+*.log
+*.cfa
+local/
+.env
