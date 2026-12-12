@@ -30,6 +30,8 @@ Manual: copy `custom_components/sunset_lamp` into your HA `config/custom_compone
   the phone's Bluetooth) while using it.
 - The lamp sometimes stops advertising after dropped connections; power-cycle it.
 - Home Assistant needs a Bluetooth adapter or ESPHome Bluetooth proxy in range.
+- Turning on briefly flashes the lamp's previous colour and brightness before the new values
+  apply; the lamp ignores colour/brightness while off, so this can't be avoided.
 
 ## Development
 ```
