@@ -2,7 +2,7 @@
 
 python tools/lamp_ctl.py ADDRESS on|off
 python tools/lamp_ctl.py ADDRESS rgb R G B
-python tools/lamp_ctl.py ADDRESS brightness 0-1000
+python tools/lamp_ctl.py ADDRESS brightness 0-100
 """
 
 from __future__ import annotations
