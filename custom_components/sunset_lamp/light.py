@@ -56,13 +56,22 @@ class SunsetLampLight(LightEntity):
         self._lock = asyncio.Lock()
 
     async def async_turn_on(self, **kwargs: Any) -> None:
+        was_on = bool(self._attr_is_on)
         rgb = kwargs.get(ATTR_RGB_COLOR, self._attr_rgb_color)
         brightness = kwargs.get(ATTR_BRIGHTNESS, self._attr_brightness)
-        frames = [
-            protocol.power(True),
-            protocol.rgb(*rgb),
-            protocol.brightness(protocol.ha_to_percent(brightness)),
-        ]
+        frames: list[bytes] = []
+        if not was_on:
+            # Off lamps ignore colour/brightness, so restate everything after power on.
+            frames = [
+                protocol.power(True),
+                protocol.rgb(*rgb),
+                protocol.brightness(protocol.ha_to_percent(brightness)),
+            ]
+        else:
+            if ATTR_RGB_COLOR in kwargs:
+                frames.append(protocol.rgb(*rgb))
+            if ATTR_BRIGHTNESS in kwargs:
+                frames.append(protocol.brightness(protocol.ha_to_percent(brightness)))
         status = await self._send(frames)
         self._attr_is_on = status[0] if status else True
         self._attr_rgb_color = rgb

@@ -161,6 +161,17 @@ def test_poll_picks_up_state_changed_by_remote(setup):
     assert entity._attr_brightness == 102
 
 
+def test_colour_change_while_on_sends_only_colour_frame(setup):
+    build, _ = setup
+    lamp = FakeLamp()
+    lamp.on = True
+    entity = build(lamp)
+    entity._attr_is_on = True
+    run(entity.async_turn_on(rgb_color=(255, 0, 0)))
+
+    assert [f[1] for f in lamp.writes] == [0x03, 0x00]
+
+
 def test_falls_back_to_assumed_state_when_lamp_does_not_answer(setup):
     build, _ = setup
     lamp = FakeLamp(answers_status=False)

@@ -33,6 +33,39 @@ Manual: copy `custom_components/sunset_lamp` into your HA `config/custom_compone
 - Turning on briefly flashes the lamp's previous colour and brightness before the new values
   apply; the lamp ignores colour/brightness while off, so this can't be avoided.
 
+## Dashboard
+The light entity gives an on/off toggle in its more-info dialog. For a dedicated button, add a
+card (replace the entity id with yours):
+
+```yaml
+type: vertical-stack
+cards:
+  - type: tile
+    entity: light.front_room_sunset_light
+    features:
+      - type: light-brightness
+    tap_action:
+      action: toggle
+    icon_tap_action:
+      action: toggle
+  - type: horizontal-stack
+    cards:
+      - type: button
+        name: "On"
+        icon: mdi:lightbulb-on
+        tap_action:
+          action: perform-action
+          perform_action: light.turn_on
+          target: {entity_id: light.front_room_sunset_light}
+      - type: button
+        name: "Off"
+        icon: mdi:lightbulb-off
+        tap_action:
+          action: perform-action
+          perform_action: light.turn_off
+          target: {entity_id: light.front_room_sunset_light}
+```
+
 ## Development
 ```
 python -m venv .venv

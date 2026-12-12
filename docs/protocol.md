@@ -28,6 +28,14 @@ Frame `55 00 ff 05 a5` (taken from a public third-party README, then verified on
 - Scenes/projection/speed commands.
 - Connection is exclusive: the lamp stops advertising while connected, and an interrupted client may need the lamp power-cycled.
 
+## Colour range (verified)
+A 12-colour sweep (full brightness) showed the lamp is **not** limited to preset colours: arbitrary
+RGB values give distinct intermediate hues (orange, lime, purple, pink, etc.). Output is not
+colour-accurate, which is typical of RGB LEDs: yellow `(255,255,0)` looks greenish-yellow, cyan
+looks teal, sky blue `(0,128,255)` looks blue, magenta looks pinkish. White `(255,255,255)` and
+`(255,200,120)` both look white. Whether the 4th colour byte drives a separate white channel is
+still untested.
+
 ## Behaviour while off (verified)
 While off, colour and brightness frames get no acknowledgement and are discarded (status brightness stayed 100); after power on the lamp showed its previous colour and brightness. Power and status frames work either way. So send power on first, then colour, then brightness.
 
