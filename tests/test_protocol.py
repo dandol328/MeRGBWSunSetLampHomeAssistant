@@ -1,0 +1,25 @@
+import pytest
+
+from sunset_lamp import protocol
+
+
+def test_power_frames_match_verified_hardware():
+    assert protocol.power(False).hex() == "5501ff0600a4"
+    assert protocol.power(True).hex() == "5501ff0601a3"
+
+
+def test_rgb_frames_match_verified_hardware():
+    assert protocol.rgb(255, 0, 0).hex() == "5503ff09ff000000a0"
+    assert protocol.rgb(255, 128, 0).hex() == "5503ff09ff80000020"
+    assert protocol.rgb(255, 255, 255).hex() == "5503ff09ffffff00a2"
+
+
+def test_brightness_frame():
+    assert protocol.brightness(1000).hex() == "5505ff0703e8b4"
+
+
+def test_range_checks():
+    with pytest.raises(ValueError):
+        protocol.rgb(256, 0, 0)
+    with pytest.raises(ValueError):
+        protocol.brightness(1001)
