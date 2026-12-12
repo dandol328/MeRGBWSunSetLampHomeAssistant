@@ -28,7 +28,14 @@ def rgb(red: int, green: int, blue: int) -> bytes:
 
 
 def brightness(value: int) -> bytes:
-    """Brightness 0-1000 (semantics still being verified)."""
+    """Opcode 0x05. NOT a reliable master brightness on this lamp (see docs/protocol.md); unused."""
     if not 0 <= value <= BRIGHTNESS_MAX:
         raise ValueError("brightness out of range 0-1000")
     return _frame(bytes([0x55, 0x05, 0xFF, 0x07, value >> 8, value & 0xFF]))
+
+
+def scaled_rgb(red: int, green: int, blue: int, brightness_255: int) -> bytes:
+    """RGB frame with channels scaled by brightness (0-255); the verified way to dim."""
+    if not 0 <= brightness_255 <= 255:
+        raise ValueError("brightness out of range 0-255")
+    return rgb(*(round(c * brightness_255 / 255) for c in (red, green, blue)))

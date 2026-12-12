@@ -1,6 +1,10 @@
+import pathlib
+import sys
+
 import pytest
 
-from sunset_lamp import protocol
+sys.path.insert(0, str(pathlib.Path(__file__).parent.parent / "custom_components" / "sunset_lamp"))
+import protocol
 
 
 def test_power_frames_match_verified_hardware():
@@ -23,3 +27,8 @@ def test_range_checks():
         protocol.rgb(256, 0, 0)
     with pytest.raises(ValueError):
         protocol.brightness(1001)
+
+
+def test_scaled_rgb_matches_verified_dimming():
+    assert protocol.scaled_rgb(255, 255, 255, 128).hex() == "5503ff09808080001f"
+    assert protocol.scaled_rgb(255, 255, 255, 255) == protocol.rgb(255, 255, 255)

@@ -1,8 +1,8 @@
 """Tiny standalone controller.
 
-  python tools/lamp_ctl.py ADDRESS on|off
-  python tools/lamp_ctl.py ADDRESS rgb R G B
-  python tools/lamp_ctl.py ADDRESS brightness 0-1000
+python tools/lamp_ctl.py ADDRESS on|off
+python tools/lamp_ctl.py ADDRESS rgb R G B
+python tools/lamp_ctl.py ADDRESS brightness 0-1000
 """
 
 from __future__ import annotations
@@ -13,16 +13,16 @@ import sys
 
 from bleak import BleakClient
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+sys.path.insert(
+    0, str(pathlib.Path(__file__).resolve().parent.parent / "custom_components" / "sunset_lamp")
+)
 
-from sunset_lamp import protocol
+import protocol
 
 
 async def run(address: str, frame: bytes) -> None:
     async with BleakClient(address, timeout=20) as client:
-        await client.start_notify(
-            protocol.NOTIFY_UUID, lambda _s, d: print("RX", bytes(d).hex())
-        )
+        await client.start_notify(protocol.NOTIFY_UUID, lambda _s, d: print("RX", bytes(d).hex()))
         print("TX", frame.hex())
         await client.write_gatt_char(protocol.WRITE_UUID, frame, response=False)
         await asyncio.sleep(1)
