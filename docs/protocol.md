@@ -30,3 +30,5 @@ Frame `55 00 ff 05 a5` (taken from a public third-party README, then verified on
 
 ## Behaviour while off (verified)
 While off, colour and brightness frames get no acknowledgement and are discarded (status brightness stayed 100); after power on the lamp showed its previous colour and brightness. Power and status frames work either way. So send power on first, then colour, then brightness.
+
+**Timing and flash (verified):** after power on the lamp briefly shows its *previous* colour and brightness (observed: a bright blue flash before the new dim green). Frames sent 0.1 s apart (on, colour, brightness) left the lamp **off** with brightness unchanged; the same sequence with 0.6 s gaps worked (status: on, 30 %). The integration uses a 0.6 s gap.

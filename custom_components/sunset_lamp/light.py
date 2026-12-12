@@ -25,7 +25,7 @@ from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import protocol
-from .const import CONNECT_TIMEOUT, DOMAIN
+from .const import CONNECT_TIMEOUT, DOMAIN, FRAME_GAP
 
 _LOGGER = logging.getLogger(__name__)
 SCAN_INTERVAL = timedelta(minutes=5)
@@ -102,7 +102,7 @@ class SunsetLampLight(LightEntity):
                     )
                     for frame in frames:
                         await client.write_gatt_char(protocol.WRITE_UUID, frame, response=False)
-                        await asyncio.sleep(0.1)
+                        await asyncio.sleep(FRAME_GAP)
                     replies.clear()
                     await client.write_gatt_char(
                         protocol.WRITE_UUID, protocol.status_request(), response=False
