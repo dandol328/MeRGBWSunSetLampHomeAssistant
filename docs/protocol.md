@@ -2,7 +2,7 @@
 
 Verified on hardware 2026-12-11 by observation (frames sent to `fff3`, replies on `fff4`). Initial frame layout was suggested by third-party source (see `protocol-hypotheses.md`); everything in the table below was checked on our lamp.
 
-Frame: `55 | cmd | ff | len | payload | checksum`, checksum = `(0xFF - sum(all preceding bytes)) & 0xFF` (matches every frame we sent that worked; lamp acceptance of bad checksums not yet tested deliberately).
+Frame: `55 | cmd | ff | len | payload | checksum`, checksum = `(0xFF - sum(all preceding bytes)) & 0xFF`. **The lamp does not validate it**: a colour frame with a deliberately wrong checksum (`5503ff09ff00000000`) turned it red and was acknowledged normally. We still send correct checksums.
 
 | Function | Frame | Result |
 |---|---|---|
@@ -24,8 +24,9 @@ Every write gets a 6-byte reply `56 <cmd> ff 06 00 XX`. `XX` varies (e.g. `23`, 
 Frame `55 00 ff 05 a5` (taken from a public third-party README, then verified on our lamp) gets reply `56 00 ff 0f <power> <brightness%> 00 … xx`. Observed: off → `5600ff0f0064000000000000000044`, on → `5600ff0f0164000000000000000045`. Byte 4 = power (00/01), byte 5 = the lamp's own brightness percent (0x64). Colour is not reported. The advertisement and the ack `XX` byte do not reflect power state (checked on vs off). The integration uses this to read power after each command and on a 5-minute poll.
 
 ## Open questions
-- Whether the lamp ignores colour/brightness while off (a third-party README claims so; untested here).
 - Meaning of 4th colour byte and the reply `XX` byte.
-- Whether checksums are validated.
 - Scenes/projection/speed commands.
 - Connection is exclusive: the lamp stops advertising while connected, and an interrupted client may need the lamp power-cycled.
+
+## Behaviour while off (verified)
+While off, colour and brightness frames get no acknowledgement and are discarded (status brightness stayed 100); after power on the lamp showed its previous colour and brightness. Power and status frames work either way. So send power on first, then colour, then brightness.
